@@ -1,0 +1,59 @@
+@extends('layouts.app')
+@section('title', 'Nouvel utilisateur')
+@section('page-title', 'Nouvel utilisateur')
+
+@section('content')
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-header">Créer un compte</div>
+                <div class="card-body">
+                    <form method="POST" action="{{ route('admin.users.store') }}">
+                        @csrf
+                        <div class="mb-3">
+                            <label class="form-label" for="name">Nom complet</label>
+                            <input id="name" name="name" value="{{ old('name') }}" class="form-control @error('name') is-invalid @enderror" required>
+                            @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" for="email">Email</label>
+                                <input id="email" type="email" name="email" value="{{ old('email') }}" class="form-control @error('email') is-invalid @enderror" required>
+                                @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" for="phone">Téléphone</label>
+                                <input id="phone" name="phone" value="{{ old('phone') }}" class="form-control">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="role_id">Rôle</label>
+                            <select id="role_id" name="role_id" class="form-select @error('role_id') is-invalid @enderror" required>
+                                <option value="">Choisir…</option>
+                                @foreach ($roles as $role)
+                                    <option value="{{ $role->id }}" @selected(old('role_id') == $role->id)>{{ $role->name }}</option>
+                                @endforeach
+                            </select>
+                            @error('role_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" for="password">Mot de passe</label>
+                                <input id="password" type="password" name="password" class="form-control @error('password') is-invalid @enderror" required>
+                                @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" for="password_confirmation">Confirmation</label>
+                                <input id="password_confirmation" type="password" name="password_confirmation" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-primary">Créer l'utilisateur</button>
+                            <a href="{{ route('admin.users.index') }}" class="btn btn-soft">Annuler</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection

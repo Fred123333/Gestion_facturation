@@ -1,0 +1,407 @@
+/* =====================================================================
+   UBM Facturation — feuille de style principale
+   ---------------------------------------------------------------------
+   Toute l'identité visuelle est pilotée par les variables ci-dessous.
+   Pour adapter la charte au logo officiel d'UBM SARL, il suffit de
+   modifier les couleurs du bloc :root (rien d'autre à toucher).
+   ===================================================================== */
+
+:root {
+  /* --- Couleurs de marque --------------------------------------- */
+  --ubm-brand:        #16335B;   /* bleu nuit — identité, sidebar, titres */
+  --ubm-brand-700:    #1E4377;
+  --ubm-primary:      #2563EB;   /* bleu d'action — boutons, liens, focus */
+  --ubm-primary-600:  #1D4ED8;
+  --ubm-primary-050:  #EAF1FE;
+  --ubm-accent:       #0E9F8E;   /* vert-bleu — états « payé », accents discrets */
+
+  /* --- Neutres -------------------------------------------------- */
+  --ubm-ink:          #0F1B2D;   /* texte principal */
+  --ubm-muted:        #5B6B82;   /* texte secondaire */
+  --ubm-line:         #E3E8F0;   /* bordures */
+  --ubm-surface:      #FFFFFF;   /* cartes */
+  --ubm-bg:           #F5F7FB;   /* fond d'application */
+  --ubm-sidebar:      #16335B;
+  --ubm-sidebar-ink:  #C9D6EC;
+
+  /* --- États ---------------------------------------------------- */
+  --ubm-success:      #0E9F8E;
+  --ubm-warning:      #C77700;
+  --ubm-danger:       #DC2626;
+  --ubm-info:         #2563EB;
+
+  /* --- Mesures -------------------------------------------------- */
+  --ubm-radius:       14px;
+  --ubm-radius-sm:    10px;
+  --ubm-shadow:       0 1px 2px rgba(16, 27, 45, .06), 0 8px 24px -12px rgba(16, 27, 45, .18);
+  --ubm-shadow-sm:    0 1px 2px rgba(16, 27, 45, .08);
+  --ubm-sidebar-w:    256px;
+
+  /* Liaison avec Bootstrap */
+  --bs-primary: var(--ubm-primary);
+  --bs-body-color: var(--ubm-ink);
+  --bs-body-bg: var(--ubm-bg);
+  --bs-border-color: var(--ubm-line);
+  --bs-link-color: var(--ubm-primary-600);
+  --bs-link-hover-color: var(--ubm-brand);
+}
+
+/* Mode sombre (landing + préférence système) ---------------------- */
+[data-theme="dark"] {
+  --ubm-ink:      #E8EEF7;
+  --ubm-muted:    #93A2BC;
+  --ubm-line:     #233047;
+  --ubm-surface:  #131D2E;
+  --ubm-bg:       #0C1320;
+  --ubm-primary-050: #16243f;
+  --bs-body-color: var(--ubm-ink);
+  --bs-body-bg: var(--ubm-bg);
+  --bs-border-color: var(--ubm-line);
+}
+
+/* =====================================================================
+   Base
+   ===================================================================== */
+* { -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--ubm-bg);
+  color: var(--ubm-ink);
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: 'Sora', 'Inter', sans-serif;
+  letter-spacing: -.01em;
+  color: var(--ubm-ink);
+}
+
+a { text-decoration: none; }
+.text-muted-2 { color: var(--ubm-muted) !important; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* =====================================================================
+   Boutons
+   ===================================================================== */
+.btn { border-radius: var(--ubm-radius-sm); font-weight: 600; padding: .5rem 1rem; }
+.btn-primary {
+  background: var(--ubm-primary); border-color: var(--ubm-primary);
+}
+.btn-primary:hover, .btn-primary:focus {
+  background: var(--ubm-primary-600); border-color: var(--ubm-primary-600);
+}
+.btn-brand { background: var(--ubm-brand); border-color: var(--ubm-brand); color: #fff; }
+.btn-brand:hover { background: var(--ubm-brand-700); color: #fff; }
+.btn-outline-primary { color: var(--ubm-primary-600); border-color: var(--ubm-primary); }
+.btn-outline-primary:hover { background: var(--ubm-primary); border-color: var(--ubm-primary); }
+.btn-soft {
+  background: var(--ubm-primary-050); color: var(--ubm-primary-600); border: 1px solid transparent;
+}
+.btn-soft:hover { background: var(--ubm-primary); color: #fff; }
+
+:focus-visible { outline: 3px solid rgba(37, 99, 235, .35); outline-offset: 2px; }
+
+/* =====================================================================
+   Cartes & surfaces
+   ===================================================================== */
+.card {
+  background: var(--ubm-surface);
+  border: 1px solid var(--ubm-line);
+  border-radius: var(--ubm-radius);
+  box-shadow: var(--ubm-shadow-sm);
+}
+.card-header {
+  background: transparent;
+  border-bottom: 1px solid var(--ubm-line);
+  font-weight: 600;
+  padding: 1rem 1.25rem;
+}
+.card-body { padding: 1.25rem; }
+
+/* Cartes statistiques — signature : filet coloré à gauche */
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.1rem 1.25rem 1.1rem 1.4rem;
+}
+.stat-card::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: var(--accent, var(--ubm-primary));
+}
+.stat-card .stat-label { color: var(--ubm-muted); font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.stat-card .stat-value { font-family: 'Sora', sans-serif; font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+.stat-card .stat-icon {
+  position: absolute; right: 1rem; top: 1rem; width: 38px; height: 38px;
+  display: grid; place-items: center; border-radius: 10px;
+  background: var(--ubm-primary-050); color: var(--ubm-primary-600); font-size: 1.1rem;
+}
+
+/* =====================================================================
+   Badges de statut
+   ===================================================================== */
+.status {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .25rem .6rem; border-radius: 999px;
+  font-size: .76rem; font-weight: 600; line-height: 1;
+}
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.status-draft     { background: #EEF1F6; color: #64748B; }
+.status-sent      { background: var(--ubm-primary-050); color: var(--ubm-primary-600); }
+.status-paid      { background: #E1F6F1; color: #0B7A6C; }
+.status-unpaid    { background: #FCEFE6; color: #B45309; }
+.status-overdue   { background: #FCE8E8; color: #C81E1E; }
+.status-cancelled { background: #EEF1F6; color: #94A3B8; }
+[data-theme="dark"] .status-draft,
+[data-theme="dark"] .status-cancelled { background: #1c2740; }
+
+/* =====================================================================
+   Disposition tableau de bord
+   ===================================================================== */
+.app-shell { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: var(--ubm-sidebar-w); flex-shrink: 0;
+  background: var(--ubm-sidebar); color: var(--ubm-sidebar-ink);
+  display: flex; flex-direction: column;
+  position: fixed; inset: 0 auto 0 0; z-index: 1040;
+  transition: transform .25s ease;
+}
+.sidebar-brand {
+  padding: 1.1rem 1.25rem; display: flex; align-items: center; gap: .6rem;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.sidebar-brand svg { display: block; }
+.sidebar-nav { padding: .85rem .75rem; overflow-y: auto; flex: 1; }
+.sidebar-section { font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: #7C90B4; margin: 1rem .75rem .4rem; }
+.sidebar-link {
+  display: flex; align-items: center; gap: .7rem;
+  padding: .6rem .75rem; border-radius: 10px; margin-bottom: .15rem;
+  color: var(--ubm-sidebar-ink); font-weight: 500; font-size: .9rem;
+  transition: background .15s, color .15s;
+}
+.sidebar-link i { font-size: 1.05rem; width: 1.2rem; text-align: center; }
+.sidebar-link:hover { background: rgba(255,255,255,.07); color: #fff; }
+.sidebar-link.active { background: var(--ubm-primary); color: #fff; }
+.sidebar-foot { padding: .9rem 1.1rem; border-top: 1px solid rgba(255,255,255,.08); font-size: .78rem; color: #7C90B4; }
+
+.app-main { flex: 1; margin-left: var(--ubm-sidebar-w); min-width: 0; display: flex; flex-direction: column; }
+
+.topbar {
+  height: 64px; background: var(--ubm-surface); border-bottom: 1px solid var(--ubm-line);
+  display: flex; align-items: center; gap: 1rem; padding: 0 1.25rem;
+  position: sticky; top: 0; z-index: 1030;
+}
+.topbar .page-title { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 1.05rem; margin: 0; }
+.app-content { padding: 1.5rem; flex: 1; }
+
+.sidebar-toggle { display: none; }
+
+@media (max-width: 991.98px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); box-shadow: 0 0 40px rgba(0,0,0,.3); }
+  .app-main { margin-left: 0; }
+  .sidebar-toggle { display: inline-flex; }
+  .sidebar-backdrop {
+    position: fixed; inset: 0; background: rgba(8,15,28,.5); z-index: 1035;
+  }
+}
+
+/* Avatar / menu utilisateur */
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center; font-weight: 700; font-size: .85rem;
+  background: var(--ubm-primary-050); color: var(--ubm-primary-600);
+}
+
+/* =====================================================================
+   Tableaux
+   ===================================================================== */
+.table { --bs-table-bg: transparent; margin: 0; }
+.table > thead th {
+  font-size: .75rem; text-transform: uppercase; letter-spacing: .03em;
+  color: var(--ubm-muted); font-weight: 600; border-bottom: 1px solid var(--ubm-line);
+  padding: .75rem 1rem; white-space: nowrap;
+}
+.table > tbody td { padding: .8rem 1rem; border-bottom: 1px solid var(--ubm-line); vertical-align: middle; }
+.table > tbody tr:last-child td { border-bottom: 0; }
+.table-hover > tbody tr:hover > * { background: var(--ubm-primary-050); }
+
+/* =====================================================================
+   Formulaires
+   ===================================================================== */
+.form-label { font-weight: 600; font-size: .85rem; margin-bottom: .35rem; color: var(--ubm-ink); }
+.form-control, .form-select {
+  border-radius: var(--ubm-radius-sm); border-color: var(--ubm-line);
+  padding: .55rem .8rem; background: var(--ubm-surface); color: var(--ubm-ink);
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--ubm-primary); box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+  background: var(--ubm-surface); color: var(--ubm-ink);
+}
+.input-icon { position: relative; }
+.input-icon i { position: absolute; left: .8rem; top: 50%; transform: translateY(-50%); color: var(--ubm-muted); }
+.input-icon .form-control { padding-left: 2.3rem; }
+
+/* =====================================================================
+   Auth (connexion / inscription)
+   ===================================================================== */
+.auth-wrap { min-height: 100vh; display: grid; grid-template-columns: 1.05fr .95fr; }
+.auth-aside {
+  background: linear-gradient(160deg, var(--ubm-brand) 0%, #0F2546 60%, #0B1B33 100%);
+  color: #DCE6F7; padding: 3rem; display: flex; flex-direction: column; justify-content: space-between;
+  position: relative; overflow: hidden;
+}
+.auth-aside::after {
+  content: ""; position: absolute; right: -120px; bottom: -120px;
+  width: 360px; height: 360px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(37,99,235,.45), transparent 70%);
+}
+.auth-aside .quote { font-family: 'Sora', sans-serif; font-size: 1.5rem; line-height: 1.4; font-weight: 600; color:#fff; }
+.auth-panel { display: flex; align-items: center; justify-content: center; padding: 2.5rem 1.5rem; background: var(--ubm-bg); }
+.auth-card { width: 100%; max-width: 410px; }
+.btn-google {
+  display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%;
+  background: var(--ubm-surface); border: 1px solid var(--ubm-line); color: var(--ubm-ink);
+  border-radius: var(--ubm-radius-sm); padding: .6rem; font-weight: 600;
+}
+.btn-google:hover { background: var(--ubm-bg); border-color: var(--ubm-muted); }
+.divider-or { display: flex; align-items: center; gap: 1rem; color: var(--ubm-muted); font-size: .82rem; margin: 1.1rem 0; }
+.divider-or::before, .divider-or::after { content: ""; height: 1px; background: var(--ubm-line); flex: 1; }
+
+@media (max-width: 860px) {
+  .auth-wrap { grid-template-columns: 1fr; }
+  .auth-aside { display: none; }
+}
+
+/* =====================================================================
+   Alertes
+   ===================================================================== */
+.alert { border: 1px solid transparent; border-radius: var(--ubm-radius-sm); font-size: .9rem; }
+.alert-success { background: #E1F6F1; color: #0B7A6C; border-color: #B7E6DC; }
+.alert-danger  { background: #FCE8E8; color: #B91C1C; border-color: #F5C9C9; }
+.alert-warning { background: #FCEFE6; color: #B45309; border-color: #F3D9C2; }
+.alert-info    { background: var(--ubm-primary-050); color: var(--ubm-primary-600); border-color: #CFE0FD; }
+
+/* Pagination */
+.pagination { --bs-pagination-color: var(--ubm-muted); --bs-pagination-active-bg: var(--ubm-primary); --bs-pagination-active-border-color: var(--ubm-primary); }
+.page-link { border-radius: 8px !important; margin: 0 2px; border-color: var(--ubm-line); }
+
+/* Petits utilitaires */
+.soft-divider { height: 1px; background: var(--ubm-line); border: 0; margin: 1.25rem 0; }
+.empty-state { text-align: center; padding: 3rem 1rem; color: var(--ubm-muted); }
+.empty-state i { font-size: 2.4rem; color: var(--ubm-line); }
+
+/* =====================================================================
+   Landing page
+   ===================================================================== */
+.lp-nav {
+  position: sticky; top: 0; z-index: 1030;
+  background: color-mix(in srgb, var(--ubm-bg) 85%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--ubm-line);
+}
+.lp-nav .container { display: flex; align-items: center; gap: 1.5rem; height: 68px; }
+.lp-nav-links { display: flex; gap: 1.6rem; margin-left: 1rem; }
+.lp-nav-links a { color: var(--ubm-muted); font-weight: 500; font-size: .92rem; }
+.lp-nav-links a:hover { color: var(--ubm-ink); }
+.theme-btn {
+  width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--ubm-line);
+  background: var(--ubm-surface); color: var(--ubm-ink); display: grid; place-items: center;
+}
+
+.lp-hero { padding: 4.5rem 0 3rem; position: relative; overflow: hidden; }
+.lp-hero::before {
+  content:""; position:absolute; top:-30%; right:-10%; width:620px; height:620px; border-radius:50%;
+  background: radial-gradient(circle, rgba(37,99,235,.14), transparent 65%); z-index:0;
+}
+.lp-eyebrow {
+  display:inline-flex; align-items:center; gap:.5rem; font-size:.8rem; font-weight:600;
+  color: var(--ubm-primary-600); background: var(--ubm-primary-050);
+  padding:.35rem .8rem; border-radius:999px; margin-bottom:1.1rem;
+}
+.lp-hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); font-weight: 700; line-height: 1.08; margin-bottom: 1.1rem; }
+.lp-hero h1 .accent { color: var(--ubm-primary); }
+.lp-hero p.lead { font-size: 1.12rem; color: var(--ubm-muted); max-width: 32rem; }
+
+/* Aperçu facture — élément signature */
+.invoice-preview {
+  background: var(--ubm-surface); border: 1px solid var(--ubm-line); border-radius: 18px;
+  box-shadow: var(--ubm-shadow); padding: 1.25rem; transform: rotate(1.4deg);
+  position: relative; z-index: 1;
+}
+.invoice-preview:hover { transform: rotate(0); transition: transform .4s ease; }
+.invoice-preview .ip-head { display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid var(--ubm-line); padding-bottom:.8rem; margin-bottom:.8rem; }
+.invoice-preview .ip-row { display:flex; justify-content:space-between; font-size:.82rem; padding:.3rem 0; color: var(--ubm-muted); }
+.invoice-preview .ip-total { display:flex; justify-content:space-between; border-top:2px solid var(--ubm-ink); margin-top:.6rem; padding-top:.6rem; font-family:'Sora',sans-serif; font-weight:700; }
+
+.lp-section { padding: 4rem 0; }
+.lp-section-eyebrow { color: var(--ubm-primary-600); font-weight:600; font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; }
+.lp-section h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight:700; margin:.4rem 0 .6rem; }
+.lp-section .section-intro { color: var(--ubm-muted); max-width: 38rem; }
+
+.feature-card { height:100%; padding: 1.5rem; }
+.feature-card .fc-icon { width:44px; height:44px; border-radius:12px; background:var(--ubm-primary-050); color:var(--ubm-primary-600); display:grid; place-items:center; font-size:1.3rem; margin-bottom:1rem; }
+.feature-card h3 { font-size:1.05rem; font-weight:600; margin-bottom:.4rem; }
+.feature-card p { color: var(--ubm-muted); font-size:.9rem; margin:0; }
+
+.advantage-row { display:flex; gap:1rem; align-items:flex-start; }
+.advantage-row .ar-num { font-family:'Sora',sans-serif; font-weight:700; color:var(--ubm-primary); font-size:1.1rem; min-width:2.2rem; }
+
+.testimonial { padding:1.6rem; height:100%; }
+.testimonial .t-stars { color:#E0A100; margin-bottom:.6rem; }
+.testimonial p { font-size:.95rem; }
+.testimonial .t-author { display:flex; align-items:center; gap:.7rem; margin-top:1rem; }
+
+.faq-item { border:1px solid var(--ubm-line); border-radius:var(--ubm-radius-sm); margin-bottom:.7rem; background:var(--ubm-surface); }
+.faq-item summary { padding:1rem 1.2rem; font-weight:600; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+.faq-item summary::-webkit-details-marker { display:none; }
+.faq-item summary i { transition: transform .2s; color: var(--ubm-primary); }
+.faq-item[open] summary i { transform: rotate(180deg); }
+.faq-item .faq-body { padding:0 1.2rem 1.1rem; color:var(--ubm-muted); font-size:.92rem; }
+
+.lp-cta {
+  background: linear-gradient(135deg, var(--ubm-brand), #0F2546);
+  border-radius: 22px; padding: 3rem; color:#fff; text-align:center; position:relative; overflow:hidden;
+}
+.lp-cta::after { content:""; position:absolute; left:-80px; top:-80px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle,rgba(37,99,235,.5),transparent 70%); }
+.lp-cta h2 { color:#fff; }
+
+.lp-footer { border-top:1px solid var(--ubm-line); padding: 2.5rem 0; color: var(--ubm-muted); }
+.lp-footer a { color: var(--ubm-muted); }
+.lp-footer a:hover { color: var(--ubm-ink); }
+
+.contact-card { padding:1.4rem; display:flex; gap:1rem; align-items:flex-start; }
+.contact-card .ci { width:42px;height:42px;border-radius:12px;background:var(--ubm-primary-050);color:var(--ubm-primary-600);display:grid;place-items:center;font-size:1.2rem;flex-shrink:0; }
+
+/* ---------------------------------------------------------------------
+ |  Récapitulatif de totaux (factures)
+ | ------------------------------------------------------------------- */
+.totals-list { margin: 0; }
+.totals-list > div { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; }
+.totals-list dt { font-weight: 500; color: var(--ubm-muted); margin: 0; }
+.totals-list dd { margin: 0; font-weight: 500; }
+.totals-list .total-row { border-top: 1px solid var(--ubm-line); margin-top: 6px; padding-top: 12px; }
+.totals-list .total-row dt { color: var(--ubm-ink); font-weight: 700; font-size: 1.05rem; }
+.totals-list .total-row dd { color: var(--ubm-brand); font-weight: 700; font-size: 1.15rem; }
+
+/* Lignes de facture éditables */
+.invoice-lines thead th { font-size: .74rem; text-transform: uppercase; letter-spacing: .03em; color: var(--ubm-muted); border-bottom: 1px solid var(--ubm-line); }
+.invoice-lines td { vertical-align: top; }
+
+/* ---------------------------------------------------------------------
+ |  Notifications
+ | ------------------------------------------------------------------- */
+.note-icon {
+    width: 38px; height: 38px; flex: 0 0 38px;
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    background: color-mix(in srgb, var(--ubm-primary) 12%, transparent);
+    color: var(--ubm-primary); font-size: 1.05rem;
+}
+.unread-note { background: color-mix(in srgb, var(--ubm-primary) 5%, transparent); }
+.unread-note::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--ubm-primary);
+}
+.list-group-item { position: relative; }

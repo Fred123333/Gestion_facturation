@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Monogramme seul (sidebar repliée, favicon, PDF). À remplacer par la marque officielle. -->
+<svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UBM">
+  <rect x="1" y="1" width="42" height="42" rx="10" fill="var(--ubm-brand, #16335B)"/>
+  <rect x="1" y="1" width="42" height="42" rx="10" stroke="var(--ubm-primary, #2563EB)" stroke-width="2"/>
+  <text x="22" y="29" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" letter-spacing="0.5">UBM</text>
+</svg>

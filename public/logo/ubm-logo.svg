@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Logo provisoire UBM SARL.
+  Remplacez ce fichier par le logo officiel (même nom : ubm-logo.svg)
+  ou ajustez le chemin dans resources/views/partials/logo.blade.php.
+-->
+<svg width="160" height="44" viewBox="0 0 160 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UBM SARL">
+  <rect x="1" y="1" width="42" height="42" rx="10" fill="var(--ubm-brand, #16335B)"/>
+  <rect x="1" y="1" width="42" height="42" rx="10" stroke="var(--ubm-primary, #2563EB)" stroke-width="2"/>
+  <text x="22" y="29" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" letter-spacing="0.5">UBM</text>
+  <text x="54" y="22" font-family="Sora, Arial, sans-serif" font-size="17" font-weight="700" fill="var(--ubm-brand, #16335B)">UBM SARL</text>
+  <text x="54" y="36" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="500" fill="var(--ubm-primary, #2563EB)" letter-spacing="1.5">FACTURATION</text>
+</svg>
